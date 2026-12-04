@@ -14,6 +14,7 @@ namespace Monogame_4._5___Animating_With_Lists
         Rectangle window;
         Random generator;
         List<Rectangle> snowFlakes;
+        Vector2 snowflakeSpeed;
 
         public Game1()
         {
@@ -29,6 +30,7 @@ namespace Monogame_4._5___Animating_With_Lists
             window = new Rectangle(0, 0, 800, 600);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
+            snowflakeSpeed = new Vector2(0, 10);
             _graphics.ApplyChanges();
             generator = new Random();
             Rectangle tempSnowflake;
@@ -54,6 +56,19 @@ namespace Monogame_4._5___Animating_With_Lists
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            Rectangle tempSnowflake;
+            for (int i = 0; i < snowFlakes.Count; i++)
+            {
+                tempSnowflake = snowFlakes[i];
+                tempSnowflake.Y += (int)snowflakeSpeed.Y;
+                if (tempSnowflake.Y >= window.Height)
+                {
+                    tempSnowflake.Y = 0;
+                    tempSnowflake.X = generator.Next (0, window.Width  - tempSnowflake.Width);
+                }
+                snowFlakes[i] = tempSnowflake;
+                
+            }
             // TODO: Add your update logic here
 
             base.Update(gameTime);
